@@ -1,0 +1,323 @@
+/* ============================================
+Variables CSS - Maintenabilité
+   ============================================ */
+:root {
+    --color-primary: #007bff;
+    --color-primary-dark: #0056b3;
+    --color-text: #333333;
+    --color-text-light: #666666;
+    --color-background: #ffffff;
+    --color-border: #eeeeee;
+    --color-shadow: #cccccc;
+    --color-success: #28a745;
+
+    --spacing-small: 4px;
+    --spacing-medium: 10px;
+    --spacing-large: 20px;
+    --spacing-xl: 30px;
+
+    --border-radius: 8px;
+    --box-shadow: 0 0 10px rgba(204, 204, 204, 0.5);
+    --transition: all 0.3s ease-in-out;
+
+    --font-size-sm: 14px;
+    --font-size-base: 16px;
+    --font-size-title: 22px;
+    --font-size-heading: 28px;
+
+    --font-weight-normal: 400;
+    --font-weight-bold: 700;
+}
+
+/* ============================================
+   Reset et Styles Globaux
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: var(--spacing-xl);
+}
+
+h1 {
+    position: absolute;
+    top: var(--spacing-xl);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: var(--font-size-heading);
+    margin-bottom: var(--spacing-xl);
+    text-align: center;
+}
+
+/* ============================================
+   Conteneur Principal
+   ============================================ */
+.pricing-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-xl);
+    max-width: 1200px;
+    margin-top: 80px;
+    width: 100%;
+}
+
+/* ============================================
+   Carte Tarifaire
+   ============================================ */
+.pricing-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-background);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: var(--spacing-large);
+    transition: var(--transition);
+    position: relative;
+}
+
+.pricing-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(204, 204, 204, 0.8);
+}
+
+/* Variante "Mis en avant" */
+.pricing-card--featured {
+    border: 2px solid var(--color-primary);
+    transform: scale(1.05);
+}
+
+.pricing-card--featured:hover {
+    transform: scale(1.05) translateY(-10px);
+}
+
+/* ============================================
+   Header de la Carte
+   ============================================ */
+.pricing-header {
+    text-align: center;
+    margin-bottom: var(--spacing-large);
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: var(--spacing-large);
+}
+
+.pricing-title {
+    font-size: var(--font-size-title);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    margin-bottom: var(--spacing-medium);
+}
+
+.pricing-price {
+    font-size: 32px;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-success);
+    margin-bottom: var(--spacing-small);
+}
+
+.pricing-period {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+    font-weight: var(--font-weight-normal);
+}
+
+/* ============================================
+   Corps de la Carte (Fonctionnalités)
+   ============================================ */
+.pricing-body {
+    flex: 1;
+    margin-bottom: var(--spacing-large);
+}
+
+.pricing-features {
+    list-style: none;
+    padding-left: 0;
+}
+
+.pricing-features li {
+    padding: var(--spacing-small) 0;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-light);
+    font-size: var(--font-size-base);
+    transition: var(--transition);
+    padding-left: var(--spacing-large);
+    position: relative;
+}
+
+.pricing-features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--color-success);
+    font-weight: var(--font-weight-bold);
+}
+
+.pricing-features li:last-child {
+    border-bottom: none;
+}
+
+.pricing-features li:hover {
+    color: var(--color-primary);
+    transform: translateX(5px);
+}
+
+/* ============================================
+   Footer de la Carte (Bouton)
+   ============================================ */
+.pricing-footer {
+    text-align: center;
+}
+
+/* ============================================
+   Bouton
+   ============================================ */
+.pricing-btn {
+    background-color: var(--color-primary);
+    color: white;
+    padding: var(--spacing-medium) var(--spacing-large);
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: var(--spacing-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.pricing-btn:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4);
+}
+
+.pricing-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 123, 255, 0.3);
+}
+
+.pricing-btn:focus {
+    outline: 2px solid var(--color-primary-dark);
+    outline-offset: 2px;
+}
+
+/* Variante bouton primaire (plan mis en avant) */
+.pricing-btn--primary {
+    background-color: var(--color-success);
+}
+
+.pricing-btn--primary:hover {
+    background-color: #218838;
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+}
+
+/* ============================================
+   Responsive Design - Tablette
+   ============================================ */
+@media (max-width: 768px) {
+    .pricing-container {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-large);
+        margin-top: 60px;
+    }
+
+    .pricing-card--featured {
+        transform: scale(1);
+    }
+
+    .pricing-card--featured:hover {
+        transform: translateY(-10px);
+    }
+
+    h1 {
+        font-size: var(--font-size-title);
+        top: var(--spacing-large);
+    }
+
+    .pricing-title {
+        font-size: var(--font-size-base);
+    }
+
+    .pricing-price {
+        font-size: 24px;
+    }
+}
+
+/* ============================================
+   Responsive Design - Mobile
+   ============================================ */
+@media (max-width: 480px) {
+    main {
+        padding: var(--spacing-medium);
+    }
+
+    .pricing-card {
+        padding: var(--spacing-medium);
+    }
+
+    .pricing-header {
+        padding-bottom: var(--spacing-medium);
+        margin-bottom: var(--spacing-medium);
+    }
+
+    .pricing-title {
+        font-size: 18px;
+    }
+
+    .pricing-price {
+        font-size: 20px;
+    }
+
+    .pricing-btn {
+        width: 100%;
+        padding: var(--spacing-medium);
+    }
+
+    .pricing-features li {
+        font-size: var(--font-size-sm);
+        padding: var(--spacing-small) 0 var(--spacing-small) var(--spacing-large);
+    }
+}
+
+/* ============================================
+   Accessibilité
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-text: #e0e0e0;
+        --color-text-light: #b0b0b0;
+        --color-background: #1e1e1e;
+        --color-border: #333333;
+        --color-shadow: #000000;
+    }
+
+    body {
+        background-color: #121212;
+    }
+}
